@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "RiskCenter Screening Assistant",
+  "version": "0.6.10",
+  "description": "Human-in-the-loop helper for the 2026 anti-social-forces workbook. The user searches manually; the extension compares results and writes N/O/P.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "scripting",
+    "tabs",
+    "downloads",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://riskcenter.dowjones.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open RiskCenter Screening Assistant"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://riskcenter.dowjones.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

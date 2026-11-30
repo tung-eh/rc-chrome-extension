@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RiskCenter Screening Assistant</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>RiskCenter Assistant</h1>
+        <div id="fileStatus" class="muted">No workbook imported</div>
+        <div id="buildInfo" class="muted"></div>
+      </div>
+      <label class="button primary">
+        Import .xlsx
+        <input id="fileInput" type="file" accept=".xlsx" hidden />
+      </label>
+    </header>
+
+    <div id="emptyState" class="empty">
+      <h2>Human-in-the-loop screening</h2>
+      <p>Import the workbook, then work through the rows one at a time.</p>
+      <ol>
+        <li>Click <strong>Start guided mode</strong>, or use <strong>Copy company name</strong> manually.</li>
+        <li>In guided mode the extension fills the search input; you click <strong>SEARCH</strong>.</li>
+        <li>Zero results are recorded automatically and the next row is prepared.</li>
+        <li>If results exist, compare and choose <strong>Match</strong> or <strong>No match</strong>.</li>
+        <li>The extension never clicks SEARCH and never confirms a hit by itself.</li>
+      </ol>
+      <p class="muted">The extension does not store your password.</p>
+    </div>
+
+    <main id="app" hidden>
+      <section class="card progress-card">
+        <div class="progress-row">
+          <span id="progressText"></span>
+          <span id="progressPercent"></span>
+        </div>
+        <div class="bar"><div id="progressBar"></div></div>
+        <div class="guided-row">
+          <button id="guidedToggle" type="button">Start guided mode</button>
+          <span id="guidedState" class="guided-state">Off</span>
+        </div>
+        <div id="guidedHint" class="guided-hint muted"></div>
+        <div id="completionNotice" class="completion-notice" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="row-head">
+          <button id="prevBtn" type="button">← Prev</button>
+          <div class="jump">
+            <span id="rowCounter"></span>
+            <input id="jumpInput" type="number" min="1" step="1" placeholder="No." />
+            <button id="jumpBtn" type="button">Go</button>
+          </div>
+          <button id="nextBtn" type="button">Next →</button>
+        </div>
+
+        <div class="no-row">
+          <span id="rowNo" class="pill"></span>
+          <span id="rowType" class="pill type"></span>
+        </div>
+        <h2 id="rowName"></h2>
+        <div id="rowRep" class="rep"></div>
+        <div id="rowAddress" class="muted"></div>
+        <div id="rowCorporate" class="muted"></div>
+
+        <div class="copy-row">
+          <button id="copyName" type="button">Copy company name</button>
+        </div>
+
+        <div id="existingValues" class="existing"></div>
+        <div id="rowChecks" class="muted"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>RiskCenter page</h3>
+          <button id="readPage" class="primary" type="button">Read current page</button>
+        </div>
+        <div id="pageStatus" class="muted">No page captured.</div>
+        <div id="pageSummary"></div>
+      </section>
+
+      <section id="candidatesSection" class="card" hidden>
+        <div class="section-head">
+          <h3>Candidates</h3>
+        </div>
+        <div id="candidateSummary" class="muted"></div>
+        <div id="candidates"></div>
+      </section>
+
+      <section class="card decision-card">
+        <div class="section-head">
+          <h3>Decision</h3>
+          <button id="skipRow" class="skip-button" type="button">Skip row</button>
+        </div>
+        <div class="decision-buttons">
+          <button data-decision="hit" type="button">Match</button>
+          <button data-decision="no_hit" type="button">No match</button>
+        </div>
+        <textarea id="noteInput" rows="2" placeholder="Optional note..." hidden></textarea>
+        <div id="suggested" class="suggested"></div>
+        <div class="decision-footer">
+          <button id="undoDecision" type="button" hidden>Undo last decision</button>
+          <button id="saveDecision" class="primary" type="button" hidden>Save decision</button>
+        </div>
+      </section>
+
+      <section class="card history">
+        <h3>All decisions</h3>
+        <details id="historyDetails">
+          <summary>Previous decisions <span id="historyCount" class="muted"></span></summary>
+          <div id="historyList"></div>
+        </details>
+        <div class="last-decision-block">
+          <div class="history-label">Last decision</div>
+          <div id="lastDecision"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Export</h3>
+        <div class="copy-row">
+          <button id="exportJson" type="button" hidden>Download decisions JSON</button>
+          <button id="exportXlsx" class="primary" type="button">Write output .xlsx</button>
+          <button id="resetProgress" type="button">Clear all decisions</button>
+        </div>
+        <div id="exportStatus" class="muted"></div>
+      </section>
+
+      <details class="card debug">
+        <summary>Debug capture</summary>
+        <pre id="debugOutput"></pre>
+      </details>
+    </main>
+
+    <script src="vendor/exceljs.min.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
